@@ -1,0 +1,207 @@
+
+syntax = "proto3";
+
+package schedule_service.read;
+
+option go_package = "github.com/movie-reservation-system-ms/schedule_db_lib/;schedule_model";
+
+import "schedule.proto";
+
+/*
+|--------------------------------------------------------------------------
+| Schedule Read Service
+|--------------------------------------------------------------------------
+|
+| Read-only APIs for show/schedule management system.
+|
+| Responsibilities:
+| - Fetch shows
+| - Fetch show details
+| - Fetch movie shows
+| - Fetch theatre shows
+| - Fetch shows by date
+|
+|--------------------------------------------------------------------------
+| REST Reference
+|--------------------------------------------------------------------------
+|
+| GET /shows
+| GET /shows/{id}
+| GET /movies/{id}/shows
+| GET /theatres/{id}/shows
+| GET /shows?date=YYYY-MM-DD
+|
+|--------------------------------------------------------------------------
+*/
+
+service ScheduleReadService {
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Shows
+  |--------------------------------------------------------------------------
+  |
+  | Fetch all available shows.
+  |
+  | REST:
+  | GET /shows
+  |
+  */
+  rpc GetShows(GetShowsRequest) returns (GetShowsResponse);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Show By ID
+  |--------------------------------------------------------------------------
+  |
+  | Fetch single show details.
+  |
+  | REST:
+  | GET /shows/{id}
+  |
+  */
+  rpc GetShowById(GetShowByIdRequest) returns (GetShowByIdResponse);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Movie Shows
+  |--------------------------------------------------------------------------
+  |
+  | Fetch all shows for movie.
+  |
+  | REST:
+  | GET /movies/{id}/shows
+  |
+  */
+  rpc GetMovieShows(GetMovieShowsRequest) returns (GetMovieShowsResponse);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Theatre Shows
+  |--------------------------------------------------------------------------
+  |
+  | Fetch all shows for theatre.
+  |
+  | REST:
+  | GET /theatres/{id}/shows
+  |
+  */
+  rpc GetTheatreShows(GetTheatreShowsRequest) returns (GetTheatreShowsResponse);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Get Shows By Date
+  |--------------------------------------------------------------------------
+  |
+  | Fetch shows by date.
+  |
+  | REST:
+  | GET /shows?date=YYYY-MM-DD
+  |
+  */
+  rpc GetShowsByDate(GetShowsByDateRequest) returns (GetShowsByDateResponse);
+}
+/*
+|--------------------------------------------------------------------------
+| Get Shows
+|--------------------------------------------------------------------------
+*/
+
+message GetShowsRequest {
+
+  // Pagination limit
+  uint32 limit = 1;
+
+  // Pagination offset
+  uint32 offset = 2;
+}
+
+message GetShowsResponse {
+
+  // Show list
+  repeated model.Show shows = 1;
+
+  // Total records
+  uint64 total = 2;
+
+  // Pagination limit
+  uint32 limit = 3;
+
+  // Pagination offset
+  uint32 offset = 4;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Show By ID
+|--------------------------------------------------------------------------
+*/
+
+message GetShowByIdRequest {
+
+  // Show identifier
+  string show_id = 1;
+}
+
+message GetShowByIdResponse {
+
+  // Show entity
+  model.Show show = 1;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Movie Shows
+|--------------------------------------------------------------------------
+*/
+
+message GetMovieShowsRequest {
+
+  // Movie identifier
+  string movie_id = 1;
+}
+
+message GetMovieShowsResponse {
+
+  // Show list
+  repeated model.Show shows = 1;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Theatre Shows
+|--------------------------------------------------------------------------
+*/
+
+message GetTheatreShowsRequest {
+
+  // Theatre identifier
+  string theatre_id = 1;
+}
+
+message GetTheatreShowsResponse {
+
+  // Show list
+  repeated model.Show shows = 1;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Get Shows By Date
+|--------------------------------------------------------------------------
+*/
+
+message GetShowsByDateRequest {
+
+  // Date
+  //
+  // Format:
+  // YYYY-MM-DD
+  string date = 1;
+}
+
+message GetShowsByDateResponse {
+
+  // Show list
+  repeated model.Show shows = 1;
+}
